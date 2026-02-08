@@ -15,7 +15,7 @@ library_name = "projects_tasks_plugin"
 entry_point = "_plugin_create"
 
 [frontend]
-entry = "frontend/dist/index.js"
+entry = "frontend/index.js"
 components = ["Projects", "Tasks", "ActiveProjectSelector", "ProjectBreakdown"]
 
 [build]
