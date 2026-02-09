@@ -10,9 +10,7 @@ api_version = "1.0"
 min_core_version = "0.2.7"
 
 [backend]
-crate_name = "time-tracker-projects-tasks-plugin"
 library_name = "projects_tasks_plugin"
-entry_point = "_plugin_create"
 
 [frontend]
 entry = "frontend/dist/index.js"

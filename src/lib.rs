@@ -2,7 +2,8 @@
 //! 
 //! Manages projects and tasks, extends activities and manual_entries with project_id and task_id fields
 
-use time_tracker_plugin_sdk::{Plugin, PluginInfo, PluginAPIInterface, EntityType, SchemaChange, ModelField, ForeignKey, SchemaExtension};
+use time_tracker_plugin_sdk::{Plugin, PluginInfo, PluginAPIInterface, EntityType, SchemaChange, ModelField, ForeignKey};
+use time_tracker_plugin_sdk::extensions::{TableColumn, SchemaExtension};
 use serde_json;
 
 pub struct ProjectsTasksPlugin {
@@ -36,7 +37,7 @@ impl Plugin for ProjectsTasksPlugin {
                 SchemaChange::CreateTable {
                     table: "projects".to_string(),
                     columns: vec![
-                        time_tracker_plugin_sdk::TableColumn {
+                        TableColumn {
                             name: "id".to_string(),
                             column_type: "INTEGER".to_string(),
                             primary_key: true,
@@ -44,7 +45,7 @@ impl Plugin for ProjectsTasksPlugin {
                             default: None,
                             foreign_key: None,
                         },
-                        time_tracker_plugin_sdk::TableColumn {
+                        TableColumn {
                             name: "name".to_string(),
                             column_type: "TEXT".to_string(),
                             primary_key: false,
@@ -52,7 +53,7 @@ impl Plugin for ProjectsTasksPlugin {
                             default: None,
                             foreign_key: None,
                         },
-                        time_tracker_plugin_sdk::TableColumn {
+                        TableColumn {
                             name: "client_name".to_string(),
                             column_type: "TEXT".to_string(),
                             primary_key: false,
@@ -60,7 +61,7 @@ impl Plugin for ProjectsTasksPlugin {
                             default: None,
                             foreign_key: None,
                         },
-                        time_tracker_plugin_sdk::TableColumn {
+                        TableColumn {
                             name: "color".to_string(),
                             column_type: "TEXT".to_string(),
                             primary_key: false,
@@ -68,7 +69,7 @@ impl Plugin for ProjectsTasksPlugin {
                             default: Some("'#888888'".to_string()),
                             foreign_key: None,
                         },
-                        time_tracker_plugin_sdk::TableColumn {
+                        TableColumn {
                             name: "is_billable".to_string(),
                             column_type: "BOOLEAN".to_string(),
                             primary_key: false,
@@ -76,7 +77,7 @@ impl Plugin for ProjectsTasksPlugin {
                             default: Some("FALSE".to_string()),
                             foreign_key: None,
                         },
-                        time_tracker_plugin_sdk::TableColumn {
+                        TableColumn {
                             name: "hourly_rate".to_string(),
                             column_type: "REAL".to_string(),
                             primary_key: false,
@@ -84,7 +85,7 @@ impl Plugin for ProjectsTasksPlugin {
                             default: Some("0.0".to_string()),
                             foreign_key: None,
                         },
-                        time_tracker_plugin_sdk::TableColumn {
+                        TableColumn {
                             name: "budget_hours".to_string(),
                             column_type: "REAL".to_string(),
                             primary_key: false,
@@ -92,7 +93,7 @@ impl Plugin for ProjectsTasksPlugin {
                             default: None,
                             foreign_key: None,
                         },
-                        time_tracker_plugin_sdk::TableColumn {
+                        TableColumn {
                             name: "created_at".to_string(),
                             column_type: "INTEGER".to_string(),
                             primary_key: false,
@@ -100,7 +101,7 @@ impl Plugin for ProjectsTasksPlugin {
                             default: None,
                             foreign_key: None,
                         },
-                        time_tracker_plugin_sdk::TableColumn {
+                        TableColumn {
                             name: "archived".to_string(),
                             column_type: "BOOLEAN".to_string(),
                             primary_key: false,
@@ -113,7 +114,7 @@ impl Plugin for ProjectsTasksPlugin {
                 SchemaChange::CreateTable {
                     table: "tasks".to_string(),
                     columns: vec![
-                        time_tracker_plugin_sdk::TableColumn {
+                        TableColumn {
                             name: "id".to_string(),
                             column_type: "INTEGER".to_string(),
                             primary_key: true,
@@ -121,7 +122,7 @@ impl Plugin for ProjectsTasksPlugin {
                             default: None,
                             foreign_key: None,
                         },
-                        time_tracker_plugin_sdk::TableColumn {
+                        TableColumn {
                             name: "project_id".to_string(),
                             column_type: "INTEGER".to_string(),
                             primary_key: false,
@@ -132,7 +133,7 @@ impl Plugin for ProjectsTasksPlugin {
                                 column: "id".to_string(),
                             }),
                         },
-                        time_tracker_plugin_sdk::TableColumn {
+                        TableColumn {
                             name: "name".to_string(),
                             column_type: "TEXT".to_string(),
                             primary_key: false,
@@ -140,7 +141,7 @@ impl Plugin for ProjectsTasksPlugin {
                             default: None,
                             foreign_key: None,
                         },
-                        time_tracker_plugin_sdk::TableColumn {
+                        TableColumn {
                             name: "description".to_string(),
                             column_type: "TEXT".to_string(),
                             primary_key: false,
@@ -148,7 +149,7 @@ impl Plugin for ProjectsTasksPlugin {
                             default: None,
                             foreign_key: None,
                         },
-                        time_tracker_plugin_sdk::TableColumn {
+                        TableColumn {
                             name: "created_at".to_string(),
                             column_type: "INTEGER".to_string(),
                             primary_key: false,
@@ -156,7 +157,7 @@ impl Plugin for ProjectsTasksPlugin {
                             default: None,
                             foreign_key: None,
                         },
-                        time_tracker_plugin_sdk::TableColumn {
+                        TableColumn {
                             name: "archived".to_string(),
                             column_type: "BOOLEAN".to_string(),
                             primary_key: false,
